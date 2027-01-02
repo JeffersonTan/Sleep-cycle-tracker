@@ -53,6 +53,7 @@ h1{font-size:28px;line-height:1.2}h2{font-size:18px}
 <g fill="#fff"><circle cx="20" cy="22" r="1.4"/><circle cx="52" cy="46" r="1.2"/><circle cx="30" cy="66" r="1"/><circle cx="64" cy="18" r="1"/><circle cx="296" cy="20" r="1.4"/><circle cx="345" cy="68" r="1"/><circle cx="300" cy="54" r="1"/></g>
 <circle cx="180" cy="40" r="17" fill="url(#sun)"/>
 <path d="M322 28a17 17 0 1 0 18 26a14.5 14.5 0 0 1-18-26z" fill="url(#moon)"/>
+<line id="nowline" x1="0" x2="0" y1="6" y2="116" stroke="#fff" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round" visibility="hidden"><title>Current time</title></line>
 <rect x="8" y="118" width="344" height="32" rx="16" fill="#100e30" fill-opacity=".35"/>
 <rect x="8" y="118" width="344" height="32" rx="16" fill="url(#glass)" fill-opacity=".7" stroke="url(#rim)"/>
 <g fill="#fff" text-anchor="middle" font-weight="600" style="paint-order:stroke" stroke="#100e30" stroke-opacity=".35" stroke-width="2"><text x="32" y="138">00:00</text><text x="90" y="138">06:00</text><text x="180" y="138">12:00</text><text x="270" y="138">18:00</text><text x="328" y="138">24:00</text></g>
@@ -124,7 +125,13 @@ function draw(){
 t.addEventListener('input',draw);len.addEventListener('change',draw);
 var btn=document.getElementById('now');
 function clock(){var d=new Date();return p(d.getHours())+':'+p(d.getMinutes())}
-function tick(){btn.textContent="Use my device's time ("+clock()+')'}
+var line=document.getElementById('nowline');
+function tick(){
+  btn.textContent="Use my device's time ("+clock()+')';
+  var d=new Date(),x=(d.getHours()*60+d.getMinutes())/4;
+  x=Math.min(Math.max(x,2),358);
+  line.setAttribute('x1',x);line.setAttribute('x2',x);line.setAttribute('visibility','visible');
+}
 function useNow(){t.value=clock();tick();draw()}
 btn.addEventListener('click',useNow);
 setInterval(tick,5000);
